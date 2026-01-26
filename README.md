@@ -44,14 +44,9 @@
 
 <br clear="both">
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=AnkurPath&show_icons=true&theme=dracula" height="150" alt="stats graph" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=AnkurPath&layout=compact&theme=dracula" height="150" alt="languages graph" />
-</div>
 <h3 align="left">📊 Coding Activity & Stats:</h3>
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=AnkurPath&show_icons=true&include_all_commits=true&count_private=true&theme=dracula&hide_border=false" height="150" alt="stats graph" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs?username=AnkurPath&layout=compact&langs_count=8&theme=dracula&hide_border=false" height="150" alt="languages graph" />
 </div>
 
@@ -62,13 +57,6 @@
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=AnkurPath&theme=dracula&hide_border=false" alt="streak graph" />
 </div>
-
-### 🐍 Contribution Snake
-<div align="center">
-  <img src="https://github-user-contribution-graph-snake.vercel.app/api?github_user=AnkurPath&color_snake=%234285f4&color_dots=%23282a36%2C%2344475a%2C%236272a4%2C%238be9fd%2C%2350fa7b" width="100%" alt="snake gif" />
-</div>
-
----
 
 <h3 align="left">🛠 Tools & Technologies:</h3>
 <p align="left">
