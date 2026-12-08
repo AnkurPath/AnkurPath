@@ -16,6 +16,7 @@ import os
 import random
 import re
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
@@ -64,6 +65,7 @@ def card(w: int, h: int) -> str:
 
 
 def write_svg(name: str, content: str) -> None:
+    ET.fromstring(content)
     (ASSETS / f"{name}.svg").write_text(content, encoding="utf-8")
 
 
@@ -110,7 +112,7 @@ def build_static_cards(portfolio_label: str) -> None:
             h=300,
             sans=SANS,
             mono=MONO,
-            a="Hi, I'm Ankur Kumar Pathak. Software Development Engineer building Python & Rust microservices, Kubernetes GitOps, and RAG systems.",
+            a="Hi, I'm Ankur Kumar Pathak. Software Development Engineer building Python &amp; Rust microservices, Kubernetes GitOps, and RAG systems.",
             css=hero_css,
         )
         + DOTS
@@ -137,7 +139,7 @@ def build_static_cards(portfolio_label: str) -> None:
         ("btn-linkedin", "LinkedIn", "", False),
         ("btn-leetcode", "LeetCode", "ankur_pathak", False),
         ("btn-x", "X", "@ankurpathak_12", False),
-        ("btn-email", "Email", "pathakankur384@gmail.com", False),
+        ("btn-email", "Email", "", False),
     ]
     for name, label, sub, hot in buttons:
         bw = int(len(label) * 10.6 + (len(sub) * 8.4 + 16 if sub else 0) + 44)
