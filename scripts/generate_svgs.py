@@ -78,8 +78,8 @@ def esc(text: str) -> str:
 
 def build_static_cards(portfolio_label: str) -> None:
     chips = [
-        ("Rust &amp; gRPC", True),
-        ("Python · FastAPI", False),
+        ("Python · FastAPI", True),
+        ("Rust · gRPC", True),
         ("Kubernetes · Argo CD", False),
         ("RAG &amp; LLMs", False),
     ]
@@ -110,7 +110,7 @@ def build_static_cards(portfolio_label: str) -> None:
             h=300,
             sans=SANS,
             mono=MONO,
-            a="Hi, I'm Ankur Kumar Pathak. Software Development Engineer building Rust microservices, Kubernetes GitOps, and RAG systems.",
+            a="Hi, I'm Ankur Kumar Pathak. Software Development Engineer building Python & Rust microservices, Kubernetes GitOps, and RAG systems.",
             css=hero_css,
         )
         + DOTS
@@ -120,7 +120,7 @@ def build_static_cards(portfolio_label: str) -> None:
 <text x="206" y="118" class="s up" font-size="66" font-weight="800" letter-spacing="-2.2" fill="#f1f1ec" style="animation-delay:.1s">Hi, I'm</text>
 <rect x="424" y="60" width="214" height="76" rx="12" fill="#fff500" class="up" style="animation-delay:.2s"/>
 <text x="440" y="118" class="s up" font-size="66" font-weight="800" letter-spacing="-2.2" fill="#0e0e11" style="animation-delay:.2s">Ankur</text>
-<text x="208" y="176" class="s up" font-size="22" fill="#b9b9c0" style="animation-delay:.3s">Software Development Engineer (5 yrs) · Cloud-Native APIs, GitOps &amp; RAG Systems.</text>
+<text x="208" y="176" class="s up" font-size="22" fill="#b9b9c0" style="animation-delay:.3s">Software Development Engineer (5 yrs) · Python &amp; Rust APIs, GitOps &amp; RAG Systems.</text>
 {''.join(chip_svgs)}
 <g class="st">
   <g transform="rotate(-3 {badge_cx:.1f} 69)">

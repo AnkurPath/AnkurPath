@@ -4,7 +4,7 @@
 -->
 
 <a href="https://ankur-pathak.vercel.app">
-  <img src="assets/hero.svg" width="100%" alt="Hi, I'm Ankur. Software Development Engineer building Rust microservices, Kubernetes GitOps, and RAG systems." />
+  <img src="assets/hero.svg" width="100%" alt="Hi, I'm Ankur. Software Development Engineer building Python & Rust microservices, Kubernetes GitOps, and RAG systems." />
 </a>
 
 <p align="center">
