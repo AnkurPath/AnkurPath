@@ -28,7 +28,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_LOGIN: ${{ github.repository_owner }}
-          PORTFOLIO_LABEL: "ankur-portfolio-peach.vercel.app"
+          PORTFOLIO_LABEL: "ankur-pathak.vercel.app"
         run: python3 scripts/generate_svgs.py
 
       - name: Commit updated SVGs

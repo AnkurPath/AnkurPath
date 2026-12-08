@@ -489,7 +489,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Use deterministic demo contribution metrics")
     parser.add_argument("--login", default=os.environ.get("GITHUB_LOGIN", "AnkurPath"))
-    parser.add_argument("--portfolio-label", default=os.environ.get("PORTFOLIO_LABEL", "ankur-portfolio-peach.vercel.app"))
+    parser.add_argument("--portfolio-label", default=os.environ.get("PORTFOLIO_LABEL", "ankur-pathak.vercel.app"))
     args = parser.parse_args()
 
     build_static_cards(args.portfolio_label)
