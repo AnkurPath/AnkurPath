@@ -4,7 +4,8 @@ Generates animated dark-mode SVG cards for Ankur Kumar Pathak's GitHub profile R
 Inspired by iberezh/iberezh, using zero external Python dependencies (stdlib only).
 
 Usage:
-  GITHUB_TOKEN=... GITHUB_LOGIN=your-username python3 scripts/generate_svgs.py
+  GITHUB_TOKEN=... GITHUB_LOGIN=AnkurPath python3 scripts/generate_svgs.py
+  python3 scripts/generate_svgs.py          # Fetches public contributions page for AnkurPath
   python3 scripts/generate_svgs.py --demo   # Generates starter SVGs with demo contribution data
 """
 
@@ -13,6 +14,7 @@ import datetime as dt
 import json
 import os
 import random
+import re
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -47,9 +49,7 @@ CREST = """
 <g clip-path="url(#crin)">
   <rect x="64" y="36" width="32" height="8" fill="#fff500"/>
   <rect x="104" y="36" width="32" height="8" fill="#f1f1ec"/>
-  <!-- Stylized A -->
   <path d="M64 166 L80 54 H96 V166 H85 V128 H74 L69 166 Z M76 115 H85 V76 Z" fill="#f1f1ec"/>
-  <!-- Stylized P -->
   <path d="M104 54 H128 C136 54 140 60 140 72 V94 C140 106 136 112 128 112 H116 V166 H104 Z M116 66 V100 H126 C128 100 129 98 129 94 V72 C129 68 128 66 126 66 Z" fill="#f1f1ec"/>
 </g>
 """
@@ -77,7 +77,6 @@ def esc(text: str) -> str:
 
 
 def build_static_cards(portfolio_label: str) -> None:
-    # 1. Hero Card
     chips = [
         ("Rust &amp; gRPC", True),
         ("Python · FastAPI", False),
@@ -108,7 +107,7 @@ def build_static_cards(portfolio_label: str) -> None:
             h=300,
             sans=SANS,
             mono=MONO,
-            a="Hi, I'm Ankur Kumar Pathak. Software Development Engineer building Rust microservices, Kubernetes GitOps, and AI/RAG systems.",
+            a="Hi, I'm Ankur Kumar Pathak. Software Development Engineer building Rust microservices, Kubernetes GitOps, and RAG systems.",
             css=hero_css,
         )
         + DOTS
@@ -130,11 +129,11 @@ def build_static_cards(portfolio_label: str) -> None:
     )
     write_svg("hero", hero)
 
-    # 2. Navigation / Link Pill SVGs
     buttons = [
         ("btn-portfolio", "Portfolio", "Next.js", True),
         ("btn-linkedin", "LinkedIn", "", False),
-        ("btn-leetcode", "LeetCode", "", False),
+        ("btn-leetcode", "LeetCode", "ankur_pathak", False),
+        ("btn-x", "X", "@ankurpathak_12", False),
         ("btn-email", "Email", "pathakankur384@gmail.com", False),
     ]
     for name, label, sub, hot in buttons:
@@ -153,7 +152,6 @@ def build_static_cards(portfolio_label: str) -> None:
             + f'<text x="22" y="29" class="m" font-size="16" font-weight="700" fill="{fg}">{esc(label)}{sub_svg}</text></svg>',
         )
 
-    # 3. Animated Terminal Card
     lines = [
         ("$", "whoami", "p"),
         ("", "ankur kumar pathak  ·  software development engineer  ·  bengaluru", "b"),
@@ -217,7 +215,6 @@ def build_static_cards(portfolio_label: str) -> None:
 </svg>""",
     )
 
-    # 4. Now Building Card
     now_svg = (
         HEAD.format(
             w=1200,
@@ -245,7 +242,7 @@ def build_static_cards(portfolio_label: str) -> None:
     write_svg("now-building", now_svg)
 
 
-def fetch_github_calendar(login: str, token: str):
+def fetch_github_calendar_graphql(login: str, token: str):
     q = (
         '{ user(login:"%s"){ contributionsCollection{ contributionCalendar{ '
         "totalContributions weeks{ contributionDays{ date contributionCount } } } } } }"
@@ -256,7 +253,7 @@ def fetch_github_calendar(login: str, token: str):
         json.dumps({"query": q}).encode(),
         {"Authorization": f"bearer {token}", "User-Agent": "ankur-profile-readme"},
     )
-    data = json.load(urllib.request.urlopen(req))
+    data = json.load(urllib.request.urlopen(req, timeout=15))
     cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     weeks = [
         [(dt.date.fromisoformat(d["date"]), d["contributionCount"]) for d in w["contributionDays"]]
@@ -265,11 +262,45 @@ def fetch_github_calendar(login: str, token: str):
     return cal["totalContributions"], weeks
 
 
+def fetch_github_calendar_public(login: str):
+    req = urllib.request.Request(
+        f"https://github.com/users/{login}/contributions",
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    html = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", errors="ignore")
+
+    tip_counts = {}
+    for cid, text in re.findall(r'<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)</tool-tip>', html):
+        m = re.match(r"^(\d+)\s+contribution", text.strip())
+        tip_counts[cid] = int(m.group(1)) if m else 0
+
+    day_map = {}
+    for td in re.findall(r'<td[^>]*data-date="[^"]+"[^>]*>', html):
+        dm = re.search(r'data-date="(\d{4}-\d{2}-\d{2})"', td)
+        im = re.search(r'id="([^"]+)"', td)
+        if dm and im:
+            d = dt.date.fromisoformat(dm.group(1))
+            day_map[d] = tip_counts.get(im.group(1), 0)
+
+    if not day_map:
+        raise RuntimeError("Could not parse public contribution calendar")
+
+    sorted_days = sorted(day_map.items())
+    weeks_dict = defaultdict(list)
+    for d, count in sorted_days:
+        # Group into Sunday-start weeks
+        sun = d - dt.timedelta(days=(d.weekday() + 1) % 7)
+        weeks_dict[sun].append((d, count))
+
+    weeks = [weeks_dict[k] for k in sorted(weeks_dict)]
+    total = sum(day_map.values())
+    return total, weeks
+
+
 def demo_calendar():
     rng = random.Random(42)
     today = dt.date.today()
     start = today - dt.timedelta(days=370)
-    # Align start to Sunday
     start -= dt.timedelta(days=(start.weekday() + 1) % 7)
     weeks = []
     cur = start
@@ -304,12 +335,11 @@ def build_activity_cards(total_contributions: int, weeks: list, is_demo: bool) -
     best_day, best_day_count = max(yr, key=lambda x: x[1])
 
     stamp = (
-        f"sample preview · connect GITHUB_TOKEN to sync · {today.day} {today.strftime('%b %Y')}"
+        f"demo preview · {today.day} {today.strftime('%b %Y')}"
         if is_demo
         else f"redrawn every night · {today.day} {today.strftime('%b %Y')}"
     )
 
-    # 5. Stats Card
     tiles = [
         (fmt(total_contributions), ["contributions in", "the last year"], True),
         (fmt(full[best_month_key]), ["most productive month,", dt.date(best_month_key[0], best_month_key[1], 1).strftime("%B %Y")], False),
@@ -347,7 +377,6 @@ def build_activity_cards(total_contributions: int, weeks: list, is_demo: bool) -
 </svg>""",
     )
 
-    # 6. Heatmap (Last 26 Weeks)
     last = weeks[-26:]
     vals = sorted(n for w_ in last for _, n in w_ if n)
     cut = [vals[int(len(vals) * f)] for f in (0.25, 0.5, 0.75)] if vals else [1, 2, 3]
@@ -407,7 +436,6 @@ def build_activity_cards(total_contributions: int, weeks: list, is_demo: bool) -
 </svg>""",
     )
 
-    # 7. Monthly Bar Chart (Last 12 Months)
     keys = sorted(months)[-12:]
     top = max(months[k] for k in keys) or 1
     bars = []
@@ -457,22 +485,34 @@ def build_activity_cards(total_contributions: int, weeks: list, is_demo: bool) -
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Use deterministic demo contribution metrics")
+    parser.add_argument("--login", default=os.environ.get("GITHUB_LOGIN", "AnkurPath"))
     parser.add_argument("--portfolio-label", default=os.environ.get("PORTFOLIO_LABEL", "5+ yrs · BLR"))
     args = parser.parse_args()
 
     build_static_cards(args.portfolio_label)
 
-    login = os.environ.get("GITHUB_LOGIN", "").strip()
+    login = args.login.strip() or "AnkurPath"
     token = os.environ.get("GITHUB_TOKEN", "").strip()
 
-    if not args.demo and login and token:
-        total, weeks = fetch_github_calendar(login, token)
-        build_activity_cards(total, weeks, is_demo=False)
-        print(f"Generated live SVGs for @{login}: {total} contributions")
-    else:
+    if args.demo:
         total, weeks = demo_calendar()
         build_activity_cards(total, weeks, is_demo=True)
-        print("Generated starter SVGs with demo calendar data (set GITHUB_TOKEN & GITHUB_LOGIN for live data)")
+        print("Generated demo SVGs")
+        return
+
+    if token:
+        total, weeks = fetch_github_calendar_graphql(login, token)
+        build_activity_cards(total, weeks, is_demo=False)
+        print(f"Generated live GraphQL SVGs for @{login}: {total} contributions")
+    else:
+        try:
+            total, weeks = fetch_github_calendar_public(login)
+            build_activity_cards(total, weeks, is_demo=False)
+            print(f"Generated live public SVGs for @{login}: {total} contributions")
+        except Exception as err:
+            print(f"Public fetch failed ({err}); falling back to demo data")
+            total, weeks = demo_calendar()
+            build_activity_cards(total, weeks, is_demo=True)
 
 
 if __name__ == "__main__":
