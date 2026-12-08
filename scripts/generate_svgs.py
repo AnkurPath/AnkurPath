@@ -101,6 +101,9 @@ def build_static_cards(portfolio_label: str) -> None:
         "animation:st .6s cubic-bezier(.34,1.56,.64,1) .7s both}"
         "@keyframes st{from{opacity:0;transform:rotate(-14deg) scale(.6)}}"
     )
+    badge_w = max(190, int(len(portfolio_label) * 9.8 + 42))
+    badge_x = 1154 - badge_w
+    badge_cx = badge_x + badge_w / 2
     hero = (
         HEAD.format(
             w=1200,
@@ -120,9 +123,9 @@ def build_static_cards(portfolio_label: str) -> None:
 <text x="208" y="176" class="s up" font-size="22" fill="#b9b9c0" style="animation-delay:.3s">Software Development Engineer (5 yrs) · Cloud-Native APIs, GitOps &amp; RAG Systems.</text>
 {''.join(chip_svgs)}
 <g class="st">
-  <g transform="rotate(-4 1044 70)">
-    <rect x="942" y="44" width="206" height="50" rx="10" fill="#fff500"/>
-    <text x="1045" y="75" class="m" font-size="17" font-weight="700" fill="#0e0e11" text-anchor="middle">{esc(portfolio_label)}</text>
+  <g transform="rotate(-3 {badge_cx:.1f} 69)">
+    <rect x="{badge_x}" y="44" width="{badge_w}" height="48" rx="10" fill="#fff500"/>
+    <text x="{badge_cx:.1f}" y="74" class="m" font-size="16" font-weight="700" fill="#0e0e11" text-anchor="middle">{esc(portfolio_label)}</text>
   </g>
 </g>
 </svg>"""
@@ -486,7 +489,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Use deterministic demo contribution metrics")
     parser.add_argument("--login", default=os.environ.get("GITHUB_LOGIN", "AnkurPath"))
-    parser.add_argument("--portfolio-label", default=os.environ.get("PORTFOLIO_LABEL", "5+ yrs · BLR"))
+    parser.add_argument("--portfolio-label", default=os.environ.get("PORTFOLIO_LABEL", "ankur-portfolio-peach.vercel.app"))
     args = parser.parse_args()
 
     build_static_cards(args.portfolio_label)
