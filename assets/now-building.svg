@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 228" width="1200" height="228" role="img" aria-label="Now at Staffinity Technologies GmbH: leading WeStack Kubernetes GitOps platform and Data Visualization SaaS.">
+<style>
+.s{font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif}
+.m{font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace}
+.up{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1e1e25"/></pattern></defs><rect width="1200" height="228" rx="22" fill="#0e0e11"/><rect width="1200" height="228" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="1199" height="227" rx="21.5" fill="none" stroke="#26262d"/>
+<rect x="44" y="40" width="12" height="12" rx="6" fill="#fff500"/>
+<text x="68" y="51" class="m up" font-size="14" font-weight="600" fill="#9d9da5">CURRENTLY AT STAFFINITY TECHNOLOGIES GMBH · BENGALURU</text>
+<text x="44" y="106" class="s up" font-size="38" font-weight="800" letter-spacing="-1.2" fill="#f1f1ec" style="animation-delay:.1s">Leading <tspan fill="#fff500">WeStack</tspan> &amp; High-Throughput APIs</text>
+<text x="44" y="144" class="s up" font-size="18" fill="#b9b9c0" style="animation-delay:.2s">Rust (gRPC / Tonic) + Keycloak JWT + OPA RBAC + Argo CD &amp; Helm multi-tenant GitOps · FastAPI SaaS for 5,000+ users.</text>
+<g class="up" style="animation-delay:.3s">
+  <rect x="44" y="168" width="212" height="32" rx="8" fill="#15151a" stroke="#fff500"/><text x="150" y="189" class="m" font-size="13" font-weight="700" fill="#fff500" text-anchor="middle">hours → mins provisioning</text>
+  <rect x="268" y="168" width="176" height="32" rx="8" fill="#15151a" stroke="#2c2c34"/><text x="356" y="189" class="m" font-size="13" fill="#f1f1ec" text-anchor="middle">99.9% API uptime</text>
+  <rect x="456" y="168" width="192" height="32" rx="8" fill="#15151a" stroke="#2c2c34"/><text x="552" y="189" class="m" font-size="13" fill="#f1f1ec" text-anchor="middle">-40% log latency (Bizdata)</text>
+  <rect x="660" y="168" width="186" height="32" rx="8" fill="#15151a" stroke="#2c2c34"/><text x="753" y="189" class="m" font-size="13" fill="#f1f1ec" text-anchor="middle">5,000+ SaaS active users</text>
+</g>
+</svg>
