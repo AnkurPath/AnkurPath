@@ -7,9 +7,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "scripts/generate_svgs.py"
-      - ".github/workflows/update-readme.yml"
 
 permissions:
   contents: write
@@ -26,7 +23,8 @@ jobs:
 
       - name: Generate animated profile SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Add a PROFILE_TOKEN secret (read:user scope) to include private repo contributions
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_LOGIN: ${{ github.repository_owner }}
           PORTFOLIO_LABEL: "ankur-pathak.vercel.app"
         run: python3 scripts/generate_svgs.py
@@ -40,5 +38,5 @@ jobs:
             echo "No SVG changes to commit."
             exit 0
           fi
-          git commit -m "chore: redraw animated profile SVGs"
+          git commit -m "chore: redraw animated profile SVGs [skip ci]"
           git push

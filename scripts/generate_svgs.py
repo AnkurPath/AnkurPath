@@ -402,7 +402,8 @@ def fetch_github_calendar_public(login: str):
         weeks_dict[sun].append((d, count))
 
     weeks = [weeks_dict[k] for k in sorted(weeks_dict)]
-    total = sum(day_map.values())
+    h2 = re.search(r'id="js-contribution-activity-description"[^>]*>\s*([\d,]+)\s+contribution', html, re.S)
+    total = int(h2.group(1).replace(",", "")) if h2 else sum(day_map.values())
     return total, weeks
 
 
