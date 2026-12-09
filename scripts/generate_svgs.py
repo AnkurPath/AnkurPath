@@ -246,6 +246,110 @@ def build_static_cards(portfolio_label: str) -> None:
     )
     write_svg("now-building", now_svg)
 
+    # 5. Featured Architecture & Systems Card (matches portfolio theme)
+    projects = [
+        (
+            "e91c6b2",
+            "WeStack",
+            "Staffinity",
+            "Rust · Tonic (gRPC) · Keycloak JWT · OPA RBAC · Argo CD · Helm · Kubernetes",
+            "hrs → mins",
+            "multi-tenant provisioning",
+            True,
+        ),
+        (
+            "f3d8a04",
+            "Data Visualization SaaS",
+            "Staffinity",
+            "Python · FastAPI · PostgreSQL · OAuth 2.0 · JWT · Pytest",
+            "5,000+ users",
+            "99.9% API uptime",
+            False,
+        ),
+        (
+            "8b2d7e1",
+            "Async Log Pipeline",
+            "Bizdata Inc",
+            "Python · FastAPI · ZeroMQ · WebSockets · MySQL",
+            "-40% latency",
+            "+25% message throughput",
+            False,
+        ),
+        (
+            "4a9c310",
+            "Notebook LLM",
+            "AI / RAG",
+            "Python · OpenAI API · Retrieval-Augmented Generation · Vector Search",
+            "RAG Q&amp;A",
+            "complex doc synthesis",
+            False,
+        ),
+        (
+            "7e5b12d",
+            "Self-Consistency Answer Engine",
+            "LLM Reasoning",
+            "Python · OpenAI API · Self-Consistency Prompting · Eval",
+            "Multi-path",
+            "higher answer reliability",
+            False,
+        ),
+    ]
+    proj_rows = []
+    py = 98
+    for i, (h_hash, title, ctx, stack, metric, sub_metric, hot) in enumerate(projects):
+        delay = 0.1 + i * 0.08
+        border = "#fff500" if hot else "#26262d"
+        hash_bg = "#fff500" if hot else "#22222b"
+        hash_fg = "#0e0e11" if hot else "#9d9da5"
+        proj_rows.append(
+            f'<g class="up" style="animation-delay:{delay:.2f}s">'
+            f'<rect x="44" y="{py}" width="1112" height="78" rx="14" fill="#15151a" stroke="{border}"/>'
+            f'<rect x="64" y="{py + 15}" width="78" height="24" rx="6" fill="{hash_bg}"/>'
+            f'<text x="103" y="{py + 31}" class="m" font-size="12" font-weight="700" fill="{hash_fg}" text-anchor="middle">{h_hash}</text>'
+            f'<text x="156" y="{py + 33}" class="s" font-size="19" font-weight="700" fill="#f1f1ec">{title}<tspan class="m" font-size="13" font-weight="500" fill="#7f7f88" dx="12">· {ctx}</tspan></text>'
+            f'<text x="64" y="{py + 60}" class="m" font-size="13" fill="#9d9da5">{stack}</text>'
+            f'<text x="1134" y="{py + 33}" class="m" font-size="16" font-weight="700" fill="#fff500" text-anchor="end">{metric}</text>'
+            f'<text x="1134" y="{py + 58}" class="m" font-size="12" fill="#9d9da5" text-anchor="end">{sub_metric}</text>'
+            f'</g>'
+        )
+        py += 90
+
+    proj_h = py + 24
+    write_svg(
+        "projects",
+        HEAD.format(
+            w=1200,
+            h=proj_h,
+            sans=SANS,
+            mono=MONO,
+            a="Featured Architecture and Systems: WeStack, Data Visualization SaaS, Async Log Pipeline, Notebook LLM, Self-Consistency Answer Engine.",
+            css="",
+        )
+        + DOTS
+        + card(1200, proj_h)
+        + f"""
+<text x="44" y="68" class="s up" font-size="32" font-weight="800" letter-spacing="-1" fill="#f1f1ec">Featured Architecture &amp; Systems</text>
+<text x="1156" y="66" class="m up" font-size="14" font-weight="700" fill="#fff500" text-anchor="end">inspect all →</text>
+{''.join(proj_rows)}
+</svg>""",
+    )
+
+    repo_buttons = [
+        ("btn-all-projects", "All Projects", "ankur-pathak.vercel.app", True),
+        ("btn-notebook", "Notebook LLM", "GitHub", False),
+        ("btn-consistency", "Self-Consistency Engine", "GitHub", False),
+    ]
+    for name, label, sub, hot in repo_buttons:
+        bw = int(len(label) * 10.6 + (len(sub) * 8.4 + 16 if sub else 0) + 44)
+        fg, bg, bd = ("#0e0e11", "#fff500", "#fff500") if hot else ("#f1f1ec", "#15151a", "#2c2c34")
+        sub_fill = "#3d3b12" if hot else "#9d9da5"
+        write_svg(
+            name,
+            HEAD.format(w=bw, h=46, sans=SANS, mono=MONO, a=label, css="")
+            + f'<rect x="1" y="1" width="{bw-2}" height="44" rx="12" fill="{bg}" stroke="{bd}"/>'
+            + f'<text x="22" y="29" class="m" font-size="16" font-weight="700" fill="{fg}">{esc(label)}<tspan font-weight="400" fill="{sub_fill}" font-size="13" dx="12">{esc(sub)}</tspan></text></svg>',
+        )
+
 
 def fetch_github_calendar_graphql(login: str, token: str):
     q = (

@@ -25,15 +25,15 @@
 <img src="assets/heatmap.svg" width="100%" alt="Contributions per day, last 6 months" />
 <img src="assets/months.svg" width="100%" alt="Contributions per month, last 12 months" />
 
-### Featured Architecture &amp; Systems
+<a href="https://ankur-pathak.vercel.app/projects">
+  <img src="assets/projects.svg" width="100%" alt="Featured Architecture and Systems: WeStack, Data Visualization SaaS, Async Log Pipeline, Notebook LLM, and Self-Consistency Answer Engine" />
+</a>
 
-| Project | Architecture &amp; Stack | Impact |
-| :--- | :--- | :--- |
-| **[WeStack](https://ankur-pathak.vercel.app/projects#westack)** *(Staffinity)* | `Rust` · `Tonic (gRPC)` · `Keycloak JWT` · `OPA RBAC` · `Argo CD` · `Helm` · `Kubernetes` | Automated multi-tenant GitOps provisioning, cutting deploy time from **hours to minutes** |
-| **[Data Visualization SaaS](https://ankur-pathak.vercel.app/projects#data-viz-saas)** *(Staffinity)* | `Python` · `FastAPI` · `PostgreSQL` · `OAuth 2.0` · `JWT` | Built low-latency REST APIs serving **5,000+ active users** at **99.9% uptime** |
-| **[Async Log Pipeline](https://ankur-pathak.vercel.app/projects#async-log-pipeline)** *(Bizdata Inc)* | `Python` · `FastAPI` · `ZeroMQ` · `WebSockets` · `MySQL` | Reduced log delivery latency by **40%** and boosted message throughput by **25%** |
-| **[Notebook LLM](https://github.com/AnkurPath/notebook)** | `Python` · `OpenAI API` · `RAG` · `Vector Search` | Context-aware querying &amp; summarization across complex documents |
-| **[Self-Consistency Answer Engine](https://github.com/AnkurPath/self-consistency-answer-engine)** | `Python` · `LLM Reasoning` · `Self-Consistency Prompting` | Improved factual accuracy, reasoning consistency, and response reliability |
+<p align="center">
+  <a href="https://ankur-pathak.vercel.app/projects"><img src="assets/btn-all-projects.svg" height="40" alt="All Projects on ankur-pathak.vercel.app" /></a>
+  <a href="https://github.com/AnkurPath/notebook"><img src="assets/btn-notebook.svg" height="40" alt="Notebook LLM on GitHub" /></a>
+  <a href="https://github.com/AnkurPath/self-consistency-answer-engine"><img src="assets/btn-consistency.svg" height="40" alt="Self-Consistency Answer Engine on GitHub" /></a>
+</p>
 
 <p align="center">
   <sub>Animated SVG profile inspired by <a href="https://github.com/iberezh">iberezh</a> · redrawn nightly via GitHub Actions · <a href="https://ankur-pathak.vercel.app">ankur-pathak.vercel.app</a></sub>
